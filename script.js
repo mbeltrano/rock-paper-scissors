@@ -1,5 +1,14 @@
 let humanScore = 0;
 let computerScore = 0;
+const rock = document.getElementById("rock");
+const paper = document.getElementById("paper");
+const scissors = document.getElementById("scissors");
+const score = document.getElementById("score");
+const result = document.createElement("div");
+rock.addEventListener("click", () => {playRound("rock",getComputerChoice()) } );
+paper.addEventListener("click", () =>  {playRound("paper",getComputerChoice()) });
+scissors.addEventListener("click",() =>  {playRound("scissors",getComputerChoice())} );
+
 function getComputerChoice() {
     let choiceCPU = Math.floor(Math.random() * 3);
     if (choiceCPU === 0) return "Rock";
@@ -31,13 +40,23 @@ function playRound(humanChoice, computerChoice) {
         computerScore += 1;
         console.log(`You Lose! ${computerChoice} beats ${humanChoice}`)
     }
-    console.log(`Score: \nYou: ${humanScore} CPU: ${computerScore}`)
+    score.textContent = `Score: \nYou: ${humanScore} CPU: ${computerScore}`;
+    if(Number(humanScore) === 5) {
+    alert("You WIN!!!");
+    location.reload();
+}
+ if (Number(computerScore) === 5) {
+    alert("You Lose!!!");
+    location.reload();
 
 }
-function playGame(){
+    
+}
+/*function playGame(){
 for (let i = 0; i < 5; i++) { playRound(getHumanChoice(), getComputerChoice()); };
 
 }
-playGame();
+playGame();*/
 
-(humanScore > computerScore)? console.log("You WIN!!!") : (humanScore < computerScore)? console.log("You Lose!!!") : console.log("Draw!!!");
+//(humanScore > computerScore)? console.log("You WIN!!!") : (humanScore < computerScore)? console.log("You Lose!!!") : console.log("Draw!!!");
+
